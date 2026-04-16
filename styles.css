@@ -1,0 +1,409 @@
+/* ============================================
+   HistoriaApp — styles.css
+   Hernández Jose Antonio — App Historia
+   ============================================ */
+
+:root {
+  --gold:      #c9a84c;
+  --gold-lt:   #e8c96e;
+  --dark:      #0e0b07;
+  --dark2:     #1a1409;
+  --dark3:     #26190a;
+  --parchment: #f5ead8;
+  --cream:     #fdf6e9;
+  --text:      #2a1f0e;
+  --muted:     #7a6545;
+  --radius:    12px;
+  --shadow:    0 8px 32px rgba(0,0,0,0.35);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Crimson Pro', serif;
+  background: var(--cream);
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* ── HEADER ── */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(14,11,7,0.93);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(201,168,76,0.25);
+}
+.header-inner {
+  max-width: 1100px; margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo { display: flex; align-items: center; gap: 0.5rem; }
+.logo-icon { font-size: 1.4rem; }
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+.logo-text em { font-style: italic; color: var(--gold-lt); }
+.nav { display: flex; gap: 2rem; }
+.nav a {
+  color: rgba(245,234,216,0.75);
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  transition: color .2s;
+}
+.nav a:hover { color: var(--gold); }
+.burger {
+  display: none; background: none; border: none;
+  color: var(--gold); font-size: 1.5rem; cursor: pointer;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; align-items: center;
+  background: var(--dark2);
+  overflow: hidden;
+  padding-top: 64px;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 70% 50%, rgba(201,168,76,0.12) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-content {
+  position: relative;
+  max-width: 1100px; margin: 0 auto;
+  padding: 4rem 1.5rem;
+  animation: fadeUp .8s ease both;
+}
+.hero-sup {
+  font-size: 0.8rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 1.2rem;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 900; line-height: 1;
+  color: var(--parchment);
+  margin-bottom: 1.5rem;
+}
+.hero-title span {
+  color: var(--gold);
+  display: block;
+  font-style: italic;
+}
+.hero-desc {
+  max-width: 520px;
+  color: rgba(245,234,216,0.7);
+  font-size: 1.15rem;
+  margin-bottom: 2.5rem;
+}
+.btn-primary {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--dark);
+  padding: 0.8rem 2rem;
+  border-radius: 6px;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: background .2s, transform .2s;
+  border: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+.hero-scroll {
+  position: absolute; bottom: 2rem; left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold); font-size: 1.5rem;
+  animation: bounce 2s infinite;
+}
+
+/* ── SECTION COMMON ── */
+section { padding: 5rem 1.5rem; }
+.section-header { text-align: center; margin-bottom: 3rem; }
+.section-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--text);
+}
+.section-header.light h2 { color: var(--parchment); }
+.section-tag {
+  display: inline-block;
+  font-size: 0.75rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--gold);
+  background: rgba(201,168,76,0.12);
+  border: 1px solid rgba(201,168,76,0.35);
+  padding: 0.25rem 0.9rem; border-radius: 20px;
+  margin-bottom: 0.8rem;
+}
+
+/* ── ÉPOCAS ── */
+.epocas { background: var(--cream); }
+.cards-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.8rem;
+}
+.card {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: transform .3s, box-shadow .3s;
+  display: flex; flex-direction: column;
+}
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.card-year {
+  background: var(--dark2);
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-size: 0.85rem; letter-spacing: 0.1em;
+  padding: 0.5rem 1rem;
+}
+.card-img {
+  position: relative; height: 150px;
+  background: var(--dark3);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.card-img img { width: 100%; height: 100%; object-fit: cover; }
+.card-img-fallback { font-size: 3.5rem; position: absolute; }
+.card-body { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; }
+.card-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; margin-bottom: 0.5rem;
+  color: var(--text);
+}
+.card-body p { font-size: 0.95rem; color: var(--muted); flex: 1; }
+.btn-read {
+  margin-top: 1rem;
+  background: none; border: 1px solid var(--gold);
+  color: var(--gold); padding: 0.4rem 0.9rem;
+  border-radius: 4px; cursor: pointer;
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.95rem;
+  transition: background .2s, color .2s;
+  align-self: flex-start;
+}
+.btn-read:hover { background: var(--gold); color: var(--dark); }
+
+/* ── PERSONAJES ── */
+.personajes {
+  background: var(--dark2);
+  position: relative; overflow: hidden;
+}
+.personajes::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201,168,76,0.08), transparent 70%);
+}
+.personajes-grid {
+  position: relative;
+  max-width: 1100px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+.persona {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius);
+  padding: 1.8rem 1.5rem;
+  text-align: center;
+  transition: border-color .3s, background .3s;
+}
+.persona:hover {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.07);
+}
+.persona-avatar { font-size: 2.8rem; margin-bottom: 0.8rem; }
+.persona h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; color: var(--parchment);
+  margin-bottom: 0.2rem;
+}
+.persona-fecha {
+  display: block;
+  font-size: 0.8rem; color: var(--gold);
+  letter-spacing: 0.08em; margin-bottom: 0.8rem;
+}
+.persona p { font-size: 0.93rem; color: rgba(245,234,216,0.65); }
+
+/* ── CURIOSIDADES ── */
+.curiosidades { background: var(--parchment); }
+.curio-list {
+  max-width: 760px; margin: 0 auto 2rem;
+  display: flex; flex-direction: column; gap: 1.2rem;
+}
+.curio-item {
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  background: white;
+  padding: 1.2rem 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  animation: fadeUp .5s ease both;
+}
+.curio-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem; font-weight: 900;
+  color: var(--gold); opacity: 0.6;
+  line-height: 1; min-width: 2.5rem;
+}
+.curio-item p { font-size: 1rem; color: var(--text); }
+.btn-curio {
+  display: block; margin: 0 auto;
+  background: var(--dark2); color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 0.7rem 1.8rem;
+  border-radius: 6px; cursor: pointer;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; letter-spacing: 0.05em;
+  transition: background .2s, transform .2s;
+}
+.btn-curio:hover { background: var(--dark3); transform: translateY(-2px); }
+
+/* ── QUIZ ── */
+.quiz-section { background: var(--dark3); }
+.quiz-box {
+  max-width: 660px; margin: 0 auto;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+}
+.quiz-progress {
+  height: 4px; background: rgba(255,255,255,0.1);
+  border-radius: 2px; margin-bottom: 2rem; overflow: hidden;
+}
+.quiz-bar {
+  height: 100%; background: var(--gold);
+  border-radius: 2px;
+  transition: width .4s ease;
+  width: 0%;
+}
+.quiz-q {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem; color: var(--parchment);
+  margin-bottom: 1.5rem; min-height: 3rem;
+}
+.quiz-opciones { display: flex; flex-direction: column; gap: 0.7rem; }
+.quiz-opciones button {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201,168,76,0.25);
+  color: rgba(245,234,216,0.85);
+  padding: 0.8rem 1.2rem;
+  border-radius: 8px; cursor: pointer;
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem; text-align: left;
+  transition: background .2s, border-color .2s;
+}
+.quiz-opciones button:hover:not(:disabled) {
+  background: rgba(201,168,76,0.15); border-color: var(--gold);
+}
+.quiz-opciones button.correcta {
+  background: rgba(72,200,120,0.2); border-color: #48c878; color: #48c878;
+}
+.quiz-opciones button.incorrecta {
+  background: rgba(220,70,70,0.2); border-color: #dc4646; color: #dc4646;
+}
+.quiz-resultado {
+  margin-top: 1.2rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; min-height: 1.5rem;
+  color: var(--gold);
+}
+.btn-next {
+  margin-top: 1.2rem;
+  background: var(--gold); color: var(--dark);
+  border: none; padding: 0.6rem 1.5rem;
+  border-radius: 6px; cursor: pointer;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem; transition: background .2s;
+}
+.btn-next:hover { background: var(--gold-lt); }
+.quiz-final {
+  max-width: 660px; margin: 2rem auto 0;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; color: var(--parchment);
+}
+.quiz-final p { margin-bottom: 1.5rem; }
+#puntaje-final { color: var(--gold); font-weight: 900; font-size: 2rem; }
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--dark);
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  color: rgba(245,234,216,0.4);
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(201,168,76,0.15);
+}
+.footer-sub { font-size: 0.8rem; margin-top: 0.3rem; color: rgba(245,234,216,0.25); }
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+  align-items: center; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  max-width: 560px; width: 92%;
+  position: relative;
+  animation: fadeUp .3s ease;
+  border-top: 4px solid var(--gold);
+}
+.modal h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; color: var(--text);
+  margin-bottom: 1rem;
+}
+.modal p { color: var(--muted); font-size: 1.05rem; }
+.modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  background: none; border: none; font-size: 1.2rem;
+  cursor: pointer; color: var(--muted); transition: color .2s;
+}
+.modal-close:hover { color: var(--text); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .nav { display: none; flex-direction: column; position: absolute;
+    top: 64px; left: 0; right: 0;
+    background: var(--dark); padding: 1.5rem;
+    gap: 1.2rem; border-bottom: 1px solid rgba(201,168,76,0.2); }
+  .nav.open { display: flex; }
+  .burger { display: block; }
+  .hero-title { font-size: clamp(2.8rem, 12vw, 5rem); }
+  .cards-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+  .personajes-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  section { padding: 3.5rem 1rem; }
+  .quiz-box { padding: 1.5rem 1.2rem; }
+}

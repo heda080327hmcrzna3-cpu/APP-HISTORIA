@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HistoriaApp — Viaja al pasado</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⏳</span>
+        <span class="logo-text">Historia<em>App</em></span>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="#epocas">Épocas</a>
+        <a href="#personajes">Personajes</a>
+        <a href="#curiosidades">Curiosidades</a>
+        <a href="#quiz">Quiz</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Menú">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-sup">Submódulo 2 · App Historia</p>
+      <h1 class="hero-title">Viaja al<br/><span>pasado.</span></h1>
+      <p class="hero-desc">Explora las épocas que forjaron la civilización humana, conoce a sus protagonistas y pon a prueba tus conocimientos.</p>
+      <a href="#epocas" class="btn-primary">Explorar ahora</a>
+    </div>
+    <div class="hero-scroll">↓</div>
+  </section>
+
+  <!-- ÉPOCAS -->
+  <section class="epocas" id="epocas">
+    <div class="section-header">
+      <span class="section-tag">Línea del tiempo</span>
+      <h2>Grandes épocas de la historia</h2>
+    </div>
+    <div class="cards-grid" id="cards-grid">
+
+      <article class="card" data-epoca="antigua">
+        <div class="card-year">3000 a.C.</div>
+        <div class="card-img">
+          <img src="img/antigua.jpg" alt="Edad Antigua" onerror="this.style.display='none'"/>
+          <div class="card-img-fallback">🏛️</div>
+        </div>
+        <div class="card-body">
+          <h3>Edad Antigua</h3>
+          <p>Desde las primeras civilizaciones en Mesopotamia y Egipto hasta la caída del Imperio Romano de Occidente en el año 476 d.C. Surgieron la escritura, las leyes, la filosofía y las grandes religiones.</p>
+          <button class="btn-read" onclick="abrirModal('antigua')">Leer más →</button>
+        </div>
+      </article>
+
+      <article class="card" data-epoca="media">
+        <div class="card-year">476 d.C.</div>
+        <div class="card-img">
+          <img src="img/media.jpg" alt="Edad Media" onerror="this.style.display='none'"/>
+          <div class="card-img-fallback">⚔️</div>
+        </div>
+        <div class="card-body">
+          <h3>Edad Media</h3>
+          <p>Período de mil años marcado por el feudalismo, las cruzadas y el poder de la Iglesia. A pesar de la imagen oscura, fue una era de arte, ciencia islámica y construcción de catedrales góticas.</p>
+          <button class="btn-read" onclick="abrirModal('media')">Leer más →</button>
+        </div>
+      </article>
+
+      <article class="card" data-epoca="moderna">
+        <div class="card-year">1492 d.C.</div>
+        <div class="card-img">
+          <img src="img/moderna.jpg" alt="Edad Moderna" onerror="this.style.display='none'"/>
+          <div class="card-img-fallback">🌍</div>
+        </div>
+        <div class="card-body">
+          <h3>Edad Moderna</h3>
+          <p>El Renacimiento, la conquista de América, la Reforma protestante y la Ilustración transformaron la visión del mundo. La ciencia y el humanismo tomaron el centro del pensamiento.</p>
+          <button class="btn-read" onclick="abrirModal('moderna')">Leer más →</button>
+        </div>
+      </article>
+
+      <article class="card" data-epoca="contemporanea">
+        <div class="card-year">1789 d.C.</div>
+        <div class="card-img">
+          <img src="img/contemporanea.jpg" alt="Edad Contemporánea" onerror="this.style.display='none'"/>
+          <div class="card-img-fallback">🏭</div>
+        </div>
+        <div class="card-body">
+          <h3>Edad Contemporánea</h3>
+          <p>Desde la Revolución Francesa hasta nuestros días. Dos guerras mundiales, la revolución industrial, la era espacial y la era digital redefinen constantemente qué significa ser humano.</p>
+          <button class="btn-read" onclick="abrirModal('contemporanea')">Leer más →</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- PERSONAJES -->
+  <section class="personajes" id="personajes">
+    <div class="section-header light">
+      <span class="section-tag">Figuras clave</span>
+      <h2>Personajes que cambiaron el mundo</h2>
+    </div>
+    <div class="personajes-grid">
+
+      <div class="persona">
+        <div class="persona-avatar">👑</div>
+        <h4>Alejandro Magno</h4>
+        <span class="persona-fecha">356 – 323 a.C.</span>
+        <p>Rey macedonio que conquistó el mayor imperio de la antigüedad, extendiendo la cultura griega hasta la India.</p>
+      </div>
+
+      <div class="persona">
+        <div class="persona-avatar">🖋️</div>
+        <h4>Leonardo da Vinci</h4>
+        <span class="persona-fecha">1452 – 1519</span>
+        <p>Artista, científico e inventor del Renacimiento italiano. Su curiosidad no conocía límites: de la pintura a la ingeniería aeronáutica.</p>
+      </div>
+
+      <div class="persona">
+        <div class="persona-avatar">🍎</div>
+        <h4>Isaac Newton</h4>
+        <span class="persona-fecha">1643 – 1727</span>
+        <p>Formuló las leyes del movimiento y la gravitación universal, sentando las bases de la física clásica moderna.</p>
+      </div>
+
+      <div class="persona">
+        <div class="persona-avatar">✊</div>
+        <h4>Nelson Mandela</h4>
+        <span class="persona-fecha">1918 – 2013</span>
+        <p>Luchó contra el apartheid en Sudáfrica, pasó 27 años en prisión y se convirtió en símbolo mundial de la dignidad humana.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CURIOSIDADES -->
+  <section class="curiosidades" id="curiosidades">
+    <div class="section-header">
+      <span class="section-tag">¿Sabías que...?</span>
+      <h2>Curiosidades históricas</h2>
+    </div>
+    <div class="curio-list" id="curio-list">
+      <div class="curio-item">
+        <span class="curio-num">01</span>
+        <p>Los antiguos romanos usaban orina de orín para blanquear los dientes y lavar la ropa, por su contenido de amoniaco.</p>
+      </div>
+      <div class="curio-item">
+        <span class="curio-num">02</span>
+        <p>La Gran Muralla China tardó más de 2,000 años en construirse; no fue levantada por un solo emperador sino por decenas de dinastías.</p>
+      </div>
+      <div class="curio-item">
+        <span class="curio-num">03</span>
+        <p>Cleopatra VII vivió más cerca en el tiempo de la llegada del hombre a la Luna que de la construcción de las pirámides de Giza.</p>
+      </div>
+      <div class="curio-item">
+        <span class="curio-num">04</span>
+        <p>El Imperio Mongol fue el mayor imperio contiguo de la historia, cubriendo 24 millones de km² en el siglo XIII.</p>
+      </div>
+    </div>
+    <button class="btn-curio" id="btn-curio" onclick="nuevaCuriosidad()">Nueva curiosidad 🎲</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="quiz-section" id="quiz">
+    <div class="section-header light">
+      <span class="section-tag">Pon a prueba tu saber</span>
+      <h2>Quiz de Historia</h2>
+    </div>
+    <div class="quiz-box" id="quiz-box">
+      <div class="quiz-progress">
+        <div class="quiz-bar" id="quiz-bar"></div>
+      </div>
+      <p class="quiz-q" id="quiz-q"></p>
+      <div class="quiz-opciones" id="quiz-opciones"></div>
+      <p class="quiz-resultado" id="quiz-resultado"></p>
+      <button class="btn-next" id="btn-next" onclick="siguientePregunta()" style="display:none">Siguiente →</button>
+    </div>
+    <div class="quiz-final" id="quiz-final" style="display:none">
+      <p>Obtuviste <span id="puntaje-final"></span> de 5 puntos.</p>
+      <button class="btn-primary" onclick="reiniciarQuiz()">Jugar de nuevo</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>HistoriaApp · Submódulo 2 · Hernández Jose Antonio · 2025</p>
+    <p class="footer-sub">Desarrollo de Aplicaciones Móviles para iOS</p>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal-overlay" onclick="cerrarModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="cerrarModal()">✕</button>
+      <h3 id="modal-titulo"></h3>
+      <p id="modal-texto"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
